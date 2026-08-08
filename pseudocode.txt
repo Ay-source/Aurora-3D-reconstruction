@@ -1,0 +1,5 @@
+1. Get the 2D image / build the input stream
+2. Get the depth map of the 2D image
+3. Calibrate the camera.
+4. Build the 3D point cloud information
+5. Apply Gaussian Splatting.
