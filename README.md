@@ -4,7 +4,7 @@
 ## Single Frame 
 1. Calibrating the camera using opencv calibrateCamera function
 2. Conversion of video stream into image frames.
-![An image frame](images/figure_1.png)
+![An image frame](images/image1.png)
 3. Load in depth image. If depth sensors(active or passive) will be absent we infer depth using vision techniques like depthhanything model
 ![Image depth](depth/depth0.png) 
 4. Convert the image frame and depth map into a point cloud data
