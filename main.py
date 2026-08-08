@@ -35,7 +35,7 @@ for i, image in enumerate(image_frames):
     # Create point cloud data
     pcd = image2d_to_3d(image, depth)
     save_pointcloud(pcd, f"./pcd/scene{i}.pcd")
-    #visualize_pointcloud(pcd)
+    visualize_pointcloud(pcd)
 
 
 # Gaussian Splatting
