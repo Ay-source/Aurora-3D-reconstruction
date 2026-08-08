@@ -1,10 +1,14 @@
 import open3d as o3d
-def image2d_to_3d(rgb_path, depth, fx=525.0, fy=525.0, cx=None, cy=None):
+import cv2
+import numpy as np
+
+
+def image2d_to_3d(rgb, depth, fx=525.0, fy=525.0, cx=None, cy=None):
     """
     Convert RGB image and depth map to an Open3D PointCloud.
     """
-    rgb = cv2.imread(rgb_path)
-    rgb = cv2.cvtColor(rgb, cv2.COLOR_BGR2RGB)
+    #rgb = cv2.imread(rgb_path)
+    #rgb = cv2.cvtColor(rgb, cv2.COLOR_BGR2RGB)
     h, w = depth.shape
     if cx is None:
         cx = w / 2
@@ -28,7 +32,18 @@ def image2d_to_3d(rgb_path, depth, fx=525.0, fy=525.0, cx=None, cy=None):
     pcd.colors = o3d.utility.Vector3dVector(
         np.asarray(colors)
     )
+    T = np.array([
+        [1,  0,  0, 0],
+        [0, -1,  0, 0],
+        [0,  0, -1, 0],
+        [0,  0,  0, 1]
+    ])
+    pcd.transform(T)
     return pcd
 
 def save_pointcloud(pcd, filename="output.pcd"):
     o3d.io.write_point_cloud(filename, pcd)
+
+
+def visualize_pointcloud(pcd):
+    o3d.visualization.draw_geometries([pcd])

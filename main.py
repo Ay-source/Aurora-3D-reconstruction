@@ -26,25 +26,16 @@ image_frames =vid_to_images()
 #print("Done")
 
 model_name="depth-anything/Depth-Anything-V2-Base-hf"
-
+model = load_depth_model(model_name)
 
 for i, image in enumerate(image_frames):
     # Derive depth map of the image
-    model = load_depth_model(model_name)
     depth = estimate_depth(image, model, f"./depth/depth{i}.png")
 
     # Create point cloud data
-    pcd = rgbd_to_pointcloud(image, depth)
+    pcd = image2d_to_3d(image, depth)
     save_pointcloud(pcd, f"./pcd/scene{i}.pcd")
-    visualize_pointcloud(pcd)
+    #visualize_pointcloud(pcd)
 
-    # Derive pcd
-    pcd = image2d_to_3d(
-        image_path="image.jpg",
-        output_depth="depth.png",
-        output_pcd="scene.pcd",
-    )
-
-    visualize_pointcloud(pcd)
 
 # Gaussian Splatting
